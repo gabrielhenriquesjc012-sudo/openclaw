@@ -1,0 +1,51 @@
+// Prisma schema for OpenClaw Marketing Micro SaaS
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Conversion {
+  id        String   @id @default(cuid())
+  user_id   String
+  source    String   // e.g., tiktok_ads, google_ads, organic
+  funnel    String   // funnel name
+  revenue   Decimal  @db.Decimal(10,2)
+  created_at DateTime @default(now())
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String?   @unique
+  subscription  Subscription?
+  created_at    DateTime  @default(now())
+}
+
+model Subscription {
+  id            String   @id @default(cuid())
+  user_id       String   @unique
+  status        String   // active, canceled, past_due
+  plan          String   // basic, pro
+  stripe_sub_id String?
+  created_at    DateTime @default(now())
+}
+
+model CompetitorSnapshot {
+  id          String   @id @default(cuid())
+  url         String
+  price       String?
+  upsells     String[]
+  copy         String?
+  captured_at DateTime @default(now())
+}
+
+model Trend {
+  id          String   @id @default(cuid())
+  platform    String   // tiktok, reels, shorts
+  keyword     String
+  velocity    Float     // growth rate
+  first_seen  DateTime  @default(now())
+}

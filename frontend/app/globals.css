@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground: #fff;
+  --background: #0a0a0a;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+/* Glassmorphism utilities */
+.glass {
+  @apply bg-gray-800/40 backdrop-blur-lg border border-gray-700/50 rounded-2xl;
+}
